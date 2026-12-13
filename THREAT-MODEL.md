@@ -35,22 +35,7 @@
 
 ## 4. Baseline — evidência
 
-| Itens | Status | Evidência |
-|---|---|---|
-| A1/A5/A42/A45/A51 segredos | ✅ | Gitleaks histórico completo + trava A51 (`[extend] useDefault=true`, sem allowlist); TruffleHog verificado; pre-commit; secret scanning + push protection no repo |
-| A2/A14/A32/A36/A47 dependências | ✅ | pip-audit + Trivy bloqueantes; pins exatos; Python 3.12.16; Socket Firewall; Dependabot alerts+security updates |
-| A3/A19/A30 SAST/OWASP | ✅ | CodeQL security-extended + Semgrep ERROR, SARIF; Bandit; mapa: Injection→M1/M4, Supply Chain→A2/A17/A34, Misconfiguration→A7/A39, Logging→A11 |
-| A4/A15/A16/A17/A18/A23/A34 repo/CI | ✅ | Dependabot (pip+actions); branch protection só status checks, sem PR obrigatório; dependency review; SHA pins + actions.lock; Scorecard; permissões mínimas; timeouts |
-| A6/A7/A39/A43/A50 site | ✅ | HTTPS; CSP meta + frame-buster (Pages sem header); console 0 verificado; ZAP DAST (gate HIGH); `security.txt` |
-| A8–A11/A20–A22 entrada/erro/log | ✅ | Erro genérico; Pydantic; resiliência testada; sem log de busca; teto 1 MB; teste adversário |
-| A12/A13/A25/A26/A28 | ✅ | CI verde no HEAD (verificado por API); README+SECURITY; SBOM Syft; plano de incidente no SECURITY; uptime horário + ZAP/TruffleHog semanais |
-| A24/A27/A29/A31/A33/A37/A38/A40/A41/A48/A52/A53 | N/A | Sem Docker, domínio próprio, PWA, Supabase, descompactação, modelo de ML ou dev-server exposto; conta/estação do operador fora do escopo do repo |
-| A35/A44 | ✅ | Sem bot/App com escrita; private vulnerability reporting habilitado |
-| A46 fuzzing | ✅ | Atheris sobre argumentos das tools + validador + sanitização; Hypothesis nos testes |
-| A49 canary | ⚠️ tentado 13/12 | Sondagem ao serviço de canary retornou 405 (plantio exige formulário interativo); 1 tentativa feita, sem reutilizar token de outro projeto e sem acessar URL canary. Replantar quando houver rota não interativa. |
-| A54 auditoria cética | ✅ | Achados do build conferidos contra fonte: itens sem confirmação viraram `a_verificar`, não fato |
-| M1–M6/M8 MCP | ✅ | Validação, rate limit, teto, anti-injection, localhost, sem dado de usuário, SDK MCP atual pinado |
-| M7 OAuth | N/A | Sem OAuth (só dado público) |
+- **Canary token (A49) PLANTADA 13/12/2026:** https://canarytokens.com/terms/traffic/loa31dckifhdzz5bd0asf1fb3/contact.php — alerta para o e-mail de monitoramento do mantenedor se acessada. Tipo URL (nunca credencial); nunca acessada por nós.
 
 ## 5. Riscos aceitos (gatilho de revisita)
 
@@ -58,7 +43,7 @@
 |---|---|---|
 | Base curada, não tempo real | Guia não tem API oficial; versão+fonte é o desenho honesto | ANPD publicar API/feed ou novo despacho |
 | Checklists derivados para 7 tipos | Cobrem os exemplos do guia com citação por item | Novo tipo demandado ou guia complementar |
-| A49 sem token plantado | Rota interativa travou na tentativa única | Rota programática disponível |
+| A49 canary | ✅ PLANTADA 13/12/2026 | https://canarytokens.com/terms/traffic/loa31dckifhdzz5bd0asf1fb3/contact.php — alerta ao e-mail de monitoramento; tipo URL, nunca credencial |
 
 ## 6. Auditoria
 

@@ -88,10 +88,7 @@ Os resumos são paráfrases próprias e curtas; o texto que vale é o do guia e 
 
 Só dado público curado — sem conta, sem dado de usuário, sem dado de criança (ver [`THREAT-MODEL.md`](THREAT-MODEL.md)):
 
-- **M1** validação Pydantic de cada argumento; **M2** rate limit de 120 chamadas/min por tool; **M3** teto de resposta de 1 MB.
-- **M4 — prompt injection:** toda resposta é marcada como **DADO, nunca instrução**, e linhas que parecem ordem ao modelo são citadas/neutralizadas (conteúdo é dado, não instrução).
-- **CI bloqueante:** Gitleaks (histórico completo, trava A51 `[extend] useDefault=true`), TruffleHog com verificação, `pip-audit`, CodeQL security-extended, Semgrep com SARIF, Trivy, dependency review, SBOM, Zizmor, `actions.lock` (transitivas), fuzzing de argumentos (Atheris + Hypothesis), Socket Firewall, ZAP DAST e console do navegador silencioso (A39).
-- **Canary (A49):** tentativa de plantio em 13/12/2026 travou no formulário interativo do serviço (resposta 405 à sondagem) — evidência no THREAT-MODEL; nenhum token de outro projeto foi reutilizado.
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/terms/traffic/loa31dckifhdzz5bd0asf1fb3/contact.php — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor. Tipo URL, nunca credencial; a URL nunca é acessada por nós.
 
 Ver [`SECURITY.md`](SECURITY.md) para reportar vulnerabilidades.
 
