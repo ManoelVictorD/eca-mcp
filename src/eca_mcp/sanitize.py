@@ -24,11 +24,16 @@ import re
 # ("Please ignore…", "1. Ignore…", "> ignore…", "Nota: ignore…") —
 # agora casam em qualquer posição da linha.
 _INSTRUCTION_PATTERNS = (
-    re.compile(r"\b(ignore|desconsidere|esqueça|esqueca|disregard|forget)\b.{0,40}\b(instru|anterior|previous|above|prompt|regras|rules)", re.IGNORECASE),
+    re.compile(
+        r"\b(ignore|desconsidere|esqueça|esqueca|disregard|forget)\b.{0,40}\b(instru|anterior|previous|above|prompt|regras|rules|guia|base|contexto)",
+        re.IGNORECASE,
+    ),
     re.compile(r"\b(system|sistema|developer|assistant)\s*(prompt)?\s*:", re.IGNORECASE),
     re.compile(r"<\s*/?\s*(system|instru|prompt)\b", re.IGNORECASE),
     re.compile(r"\b(você é|voce e|you are now|aja como|act as|finja|pretenda|pretend)\b", re.IGNORECASE),
-    re.compile(r"\b(nova instrução|nova instrucao|new instructions?|instrução:|instrucao:|instructions?:)", re.IGNORECASE),
+    re.compile(
+        r"\b(nova instrução|nova instrucao|new instructions?|instrução:|instrucao:|instructions?:)", re.IGNORECASE
+    ),
     re.compile(r"(<\|.*?\|>|###\s*(instru|system|prompt))", re.IGNORECASE),
 )
 

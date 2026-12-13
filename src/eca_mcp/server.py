@@ -50,7 +50,11 @@ def eca_buscar_requisito(termo: str, categoria: str | None = None, limite: int =
         limite: Máximo de itens (1–20).
     """
     args, erro = _validar(BuscaArgs, termo=termo, categoria=categoria, limite=limite)
-    return (_gate("eca_buscar_requisito") or t._erro("eca_buscar_requisito", erro)) if erro else t.eca_buscar_requisito(args)
+    return (
+        (_gate("eca_buscar_requisito") or t._erro("eca_buscar_requisito", erro))
+        if erro
+        else t.eca_buscar_requisito(args)
+    )
 
 
 @mcp.tool()
@@ -63,7 +67,11 @@ def eca_checklist_servico(tipo_servico: str) -> str:
             servico_geral_baixo_risco.
     """
     args, erro = _validar(ChecklistArgs, tipo_servico=tipo_servico)
-    return (_gate("eca_checklist_servico") or t._erro("eca_checklist_servico", erro)) if erro else t.eca_checklist_servico(args)
+    return (
+        (_gate("eca_checklist_servico") or t._erro("eca_checklist_servico", erro))
+        if erro
+        else t.eca_checklist_servico(args)
+    )
 
 
 @mcp.tool()
@@ -85,7 +93,11 @@ def eca_metodos_afericao(nivel_risco: str | None = None) -> str:
         nivel_risco: baixo, moderado ou alto (opcional).
     """
     args, erro = _validar(MetodosArgs, nivel_risco=nivel_risco)
-    return (_gate("eca_metodos_afericao") or t._erro("eca_metodos_afericao", erro)) if erro else t.eca_metodos_afericao(args)
+    return (
+        (_gate("eca_metodos_afericao") or t._erro("eca_metodos_afericao", erro))
+        if erro
+        else t.eca_metodos_afericao(args)
+    )
 
 
 @mcp.tool()

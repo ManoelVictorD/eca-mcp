@@ -1,4 +1,5 @@
 """Regressões da auditoria quíntupla 13/12/2026 (M3/M4/validação da base)."""
+
 from eca_mcp.sanitize import sanitize_obj, sanitize_text
 from eca_mcp.snapshot import SnapshotStore, cortar_resposta, validar_snapshot
 

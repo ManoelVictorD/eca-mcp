@@ -8,13 +8,12 @@ de a_verificar só aparece, rotulada, em `info()`.
 from __future__ import annotations
 
 import json
-import re
 import unicodedata
 from datetime import date
-from urllib.parse import urlparse
 from pathlib import Path
+from urllib.parse import urlparse
 
-from .sanitize import sanitize_obj, sanitize_text
+from .sanitize import sanitize_obj
 
 MAX_RESPONSE_BYTES = 1_000_000
 CATEGORIAS_VALIDAS = {
@@ -181,9 +180,7 @@ def validar_registro(registro: dict) -> list[str]:
     except ValueError:
         problemas.append(f"registro {rid}: fonte_data não é uma data real AAAA-MM-DD")
     temas = registro.get("temas", [])
-    if not isinstance(temas, list) or len(temas) > 20 or any(
-        not isinstance(t, str) or len(t) > 80 for t in temas
-    ):
+    if not isinstance(temas, list) or len(temas) > 20 or any(not isinstance(t, str) or len(t) > 80 for t in temas):
         problemas.append(f"registro {rid}: temas deve ser lista de até 20 textos curtos")
     for campo, teto in (("titulo", 300), ("resumo", 4000), ("fonte_nome", 200), ("id", 100)):
         valor = registro.get(campo)
@@ -270,20 +267,22 @@ class SnapshotStore:
 
     def info(self) -> dict:
         # sanitize_obj: nenhum campo sai cru (auditoria 13/12, M4)
-        return sanitize_obj({
-            "versao": self.dados.get("versao"),
-            "gerado_em": self.dados.get("gerado_em"),
-            "formato": self.dados.get("formato"),
-            "total_registros": len(self.registros),
-            "confirmadas": len(self.confirmados),
-            "por_categoria": self.meta.get("por_categoria", {}),
-            "fontes": self.meta.get("fontes", []),
-            "diff": self.meta.get("diff", {}),
-            "a_verificar_nao_e_fato": [
-                {"id": r["id"], "titulo": r["titulo"], "motivo": r["resumo"]} for r in self.a_verificar
-            ],
-            "aviso": self.dados.get("aviso"),
-        })
+        return sanitize_obj(
+            {
+                "versao": self.dados.get("versao"),
+                "gerado_em": self.dados.get("gerado_em"),
+                "formato": self.dados.get("formato"),
+                "total_registros": len(self.registros),
+                "confirmadas": len(self.confirmados),
+                "por_categoria": self.meta.get("por_categoria", {}),
+                "fontes": self.meta.get("fontes", []),
+                "diff": self.meta.get("diff", {}),
+                "a_verificar_nao_e_fato": [
+                    {"id": r["id"], "titulo": r["titulo"], "motivo": r["resumo"]} for r in self.a_verificar
+                ],
+                "aviso": self.dados.get("aviso"),
+            }
+        )
 
 
 def prazos(data_referencia: date) -> dict:
