@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eca-mcp"
+version = "1.0.0"
+description = "Servidor MCP do Guia ANPD de Aferição de Idade / ECA Digital: requisitos, checklists por tipo de serviço, prazos até 17/03/2027, métodos e riscos — cada item com fonte, data e versão."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" }]
+keywords = ["mcp", "eca-digital", "anpd", "afericao-de-idade", "protecao-infantil", "brasil"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = [
+  "mcp==2.3.0",
+  "pydantic==2.14.4",
+  "httpx==0.28.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "ruff==0.17.7",
+  "bandit==1.9.4",
+  "pip-audit==2.10.1",
+  "hypothesis==6.170.44",
+  "atheris==3.1.0",
+  "playwright==1.57.0",
+]
+
+[project.scripts]
+eca-mcp = "eca_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S"]
+ignore = ["S101", "S110"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "fuzz"]
+skips = ["B101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false

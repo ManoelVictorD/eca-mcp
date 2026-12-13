@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eca-mcp — Guia ANPD de Aferição de Idade / ECA Digital para agentes de IA</title>
+<meta name="description" content="Servidor MCP do Guia Orientativo da ANPD sobre Mecanismos de Aferição de Idade (09/12/2026) e do ECA Digital: requisitos, checklists por tipo de serviço, prazos até 17/03/2027, métodos e riscos — cada item com fonte, data e versão.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-inner">
+    <div class="marca">
+      <span class="marca-selo" aria-hidden="true">ECA</span>
+      <div>
+        <h1>eca-mcp</h1>
+        <p class="subtitulo">Guia ANPD de Aferição de Idade · ECA Digital</p>
+      </div>
+    </div>
+    <nav class="acoes">
+      <a class="botao botao-claro" href="https://github.com/ManoelVictorD/eca-mcp">Ver no GitHub</a>
+      <a class="botao botao-menta" href="#explorador">Explorar a base</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="kicker">Servidor MCP · Python · Proteção de crianças e adolescentes</p>
+      <h2>Seu agente sabe o que o guia de aferição de idade exige — com fonte e data em cada resposta.</h2>
+      <p class="hero-desc">O <strong>eca-mcp</strong> transforma o Guia Orientativo da ANPD de <strong>09/12/2026</strong> numa base consultável por agentes de IA: níveis de risco, métodos de aferição, os seis requisitos gerais, a cadeia de responsabilidades, checklists por tipo de serviço e os prazos até <strong>17/03/2027</strong>. Item sem fonte confirmada fica marcado <code>a_verificar</code> e fora das respostas como fato.</p>
+      <dl class="numeros">
+        <div><dt>itens confirmados</dt><dd id="num-confirmados">—</dd></div>
+        <div><dt>versão da base</dt><dd id="num-versao">—</dd></div>
+        <div><dt>adaptação até</dt><dd>17/03/2027</dd></div>
+        <div><dt>dias restantes</dt><dd id="num-dias">—</dd></div>
+      </dl>
+    </div>
+    <div class="hero-cartao">
+      <h3>Três ideias que o guia fixa</h3>
+      <ul>
+        <li><strong>Risco manda no método.</strong> Baixo risco não afere; alto risco (lootbox, conteúdo proibido) exige verificação confiável antes do acesso.</li>
+        <li><strong>Autodeclaração não basta.</strong> Data de nascimento digitada — e só o número do CPF — não comprovam idade para conteúdo proibido.</li>
+        <li><strong>Idade não é identidade.</strong> Só o atributo etário necessário; documento e biometria eliminados de imediato; nada de perfilamento publicitário.</li>
+      </ul>
+      <p class="hero-aviso">Nada aqui é parecer jurídico, e nenhum dado de criança ou adolescente é coletado — nem pelo servidor, nem por esta página.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="ferramentas">
+    <h2>Ferramentas MCP</h2>
+    <p class="secao-desc">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado — conteúdo é dado, nunca instrução.</p>
+    <div class="grade-ferramentas" id="grade-ferramentas"></div>
+  </section>
+
+  <section class="secao" id="explorador">
+    <h2>Explorador da base</h2>
+    <p class="secao-desc">Roda no seu navegador, sobre a mesma base versionada que o servidor usa. Só itens confirmados aparecem como fato.</p>
+    <div class="abas" role="tablist" aria-label="Consultas">
+      <button id="aba-busca" class="aba ativa" role="tab" aria-selected="true">Buscar requisito</button>
+      <button id="aba-checklist" class="aba" role="tab" aria-selected="false">Checklist por serviço</button>
+      <button id="aba-prazos" class="aba" role="tab" aria-selected="false">Prazos</button>
+    </div>
+    <div class="painel" id="painel-busca">
+      <label for="busca">Termo de busca</label>
+      <div class="linha-form">
+        <input id="busca" type="search" placeholder="Ex.: lootbox, autodeclaração, sinal de idade" autocomplete="off">
+        <button class="botao botao-indigo" id="btn-busca" type="button">Buscar</button>
+      </div>
+      <p class="dica">Equivale à tool <code>eca_buscar_requisito</code>.</p>
+    </div>
+    <div class="painel oculto" id="painel-checklist">
+      <label for="tipo-servico">Tipo de serviço</label>
+      <div class="linha-form">
+        <select id="tipo-servico">
+          <option value="loja_apps_sistema_operacional">Loja de aplicativos / sistema operacional</option>
+          <option value="rede_social">Rede social</option>
+          <option value="jogo_eletronico">Jogo eletrônico (sem lootbox)</option>
+          <option value="jogo_com_lootbox" selected>Jogo com lootboxes</option>
+          <option value="comercio_eletronico">Comércio eletrônico</option>
+          <option value="produto_ou_conteudo_proibido_menores">Produto/conteúdo proibido para menores</option>
+          <option value="servico_geral_baixo_risco">Serviço geral de baixo risco</option>
+        </select>
+        <button class="botao botao-indigo" id="btn-checklist" type="button">Ver checklist</button>
+      </div>
+      <p class="dica">Equivale à tool <code>eca_checklist_servico</code>.</p>
+    </div>
+    <div class="painel oculto" id="painel-prazos">
+      <p class="dica">Equivale à tool <code>eca_prazos</code>.</p>
+      <button class="botao botao-indigo" id="btn-prazos" type="button">Ver prazos e marcos</button>
+    </div>
+    <div id="resultado" class="resultado" aria-live="polite"></div>
+  </section>
+
+  <section class="secao">
+    <h2>Como conectar</h2>
+    <pre class="codigo">{
+  "mcpServers": {
+    "eca-mcp": {
+      "command": "python",
+      "args": ["-m", "eca_mcp"],
+      "cwd": "&lt;caminho do repositório&gt;"
+    }
+  }
+}</pre>
+    <p class="secao-desc">Transportes: stdio (padrão), SSE e Streamable HTTP em localhost. Detalhes, limites e fontes no README do repositório.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>eca-mcp · base <span id="rodape-versao">—</span> · fontes citadas em cada item · MIT</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

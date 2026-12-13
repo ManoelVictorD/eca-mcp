@@ -1,0 +1,85 @@
+{
+  "versao": "2026.12.13",
+  "gerado_em": "2026-12-13",
+  "total_registros": 38,
+  "por_categoria": {
+    "contexto": 5,
+    "metodo": 8,
+    "nivel_risco": 4,
+    "prazo": 3,
+    "privacidade": 2,
+    "requisito_geral": 6,
+    "responsabilidade": 7,
+    "tecnologia": 3
+  },
+  "confirmadas": 35,
+  "a_verificar": 3,
+  "fontes": [
+    {
+      "nome": "ANPD (gov.br) — notícia do guia",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "data": "2026-12-09"
+    },
+    {
+      "nome": "Mattos Filho — análise do guia",
+      "url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "data": "2026-12-10"
+    },
+    {
+      "nome": "Pinheiro Neto — alerta",
+      "url": "https://www.pinheironeto.com.br/conhecimento-juridico/alerta/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-detalha-os-requisitos-para-cumprir-o-eca-digital",
+      "data": "2026-12-09"
+    },
+    {
+      "nome": "Felsberg — análise",
+      "url": "https://www.felsberg.com.br/eca-digital-anpd-guia-afericao-idade/",
+      "data": "2026-12-10"
+    }
+  ],
+  "diff": {
+    "anterior": null,
+    "adicionados": [
+      "guia-publicacao-2026-12-09",
+      "base-legal-lei-decreto",
+      "prazo-adaptacao-2027-03-17",
+      "fiscalizacao-2027-03-18",
+      "risco-baixo",
+      "risco-moderado",
+      "risco-alto",
+      "avaliacao-risco-dimensoes",
+      "metodo-verificacao",
+      "metodo-estimativa",
+      "metodo-inferencia",
+      "afericao-em-camadas",
+      "estimativa-como-verificacao",
+      "inferencia-so-complementar",
+      "autodeclaracao-insuficiente",
+      "documento-numero-insuficiente",
+      "req-proporcionalidade",
+      "req-acuracia-robustez",
+      "req-privacidade",
+      "req-inclusao",
+      "req-transparencia-auditabilidade",
+      "req-interoperabilidade",
+      "idade-nao-identidade",
+      "publicidade-perfilamento",
+      "cadeia-dois-niveis",
+      "sinal-de-idade",
+      "segundo-nivel-responsabilidade",
+      "divergencia-menor-idade",
+      "prestadora-afericao",
+      "redes-sociais-16-18",
+      "tec-estimativa-facial",
+      "tec-verificacao-documental",
+      "tec-credenciais-verificaveis",
+      "tecnologias-nao-chanceladas",
+      "participacao-publica",
+      "av-paginas-guia",
+      "av-sancoes-especificas",
+      "av-sinal-gratuito"
+    ],
+    "alterados": [],
+    "removidos": [],
+    "notas": "Versão inicial da base (13/12/2026), a partir do guia de 09/12/2026."
+  }
+}

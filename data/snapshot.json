@@ -1,0 +1,601 @@
+{
+  "formato": "eca-mcp-base/1",
+  "versao": "2026.12.13",
+  "gerado_em": "2026-12-13",
+  "aviso": "Base curada a partir do Guia Orientativo da ANPD de 09/12/2026 e análises datadas. Item com status a_verificar não é fato e fica fora das respostas. Nada aqui é parecer jurídico.",
+  "registros": [
+    {
+      "id": "guia-publicacao-2026-12-09",
+      "categoria": "contexto",
+      "titulo": "Guia Orientativo sobre Mecanismos de Aferição de Idade publicado em 09/12/2026",
+      "resumo": "A ANPD publicou em 09/12/2026 o Guia Orientativo sobre os Mecanismos de Aferição de Idade no ambiente digital, consolidando e aprofundando as orientações preliminares de março de 2026. O guia esclarece quando aferir a idade, quais mecanismos usar e quais cuidados protegem crianças e adolescentes sem comprometer a proteção de dados pessoais.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "guia",
+        "anpd",
+        "publicacao"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "base-legal-lei-decreto",
+      "categoria": "contexto",
+      "titulo": "Base legal: Lei nº 15.211/2025 (ECA Digital) e Decreto nº 12.880/2026",
+      "resumo": "O guia interpreta a Lei nº 15.211/2025 (Estatuto Digital da Criança e do Adolescente, em vigor desde 17/03/2026) e o Decreto nº 12.880/2026, que a regulamenta. O guia orienta e fixa interpretações; não é um novo regulamento.",
+      "fonte_nome": "Felsberg Advogados (análise do guia)",
+      "fonte_url": "https://www.felsberg.com.br/eca-digital-anpd-guia-afericao-idade/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "lei 15211",
+        "decreto 12880",
+        "eca digital"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "prazo-adaptacao-2027-03-17",
+      "categoria": "prazo",
+      "titulo": "Prazo de adaptação: até 17/03/2027",
+      "resumo": "Com a publicação do guia, os fornecedores têm até 17 de março de 2027 — quando o ECA Digital completa um ano de vigência — para se adaptar às orientações e parâmetros da ANPD, conforme cronograma atualizado por Despacho Decisório do Conselho Diretor.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "prazo",
+        "adaptacao",
+        "2027"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "fiscalizacao-2027-03-18",
+      "categoria": "prazo",
+      "titulo": "Fiscalização dos mecanismos começa em 18/03/2027",
+      "resumo": "As ações de fiscalização para avaliar se as soluções de aferição de idade cumprem a lei e o decreto, tendo o guia como referência, começam em 18 de março de 2027, sem prejuízo das ações de monitoramento já em curso para as demais obrigações do Estatuto.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "fiscalizacao",
+        "prazo",
+        "2027"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "risco-baixo",
+      "categoria": "nivel_risco",
+      "titulo": "Baixo risco: sem necessidade de aferição etária",
+      "resumo": "Em situações de baixo risco não se verifica a necessidade de aferição etária, evitando tratamento desnecessário de dados pessoais, sem prejuízo das demais obrigações legais de proteção.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "risco baixo",
+        "minimizacao"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "risco-moderado",
+      "categoria": "nivel_risco",
+      "titulo": "Risco moderado: classificação indicativa, supervisão parental e segurança por padrão",
+      "resumo": "Para conteúdos, produtos, serviços e funcionalidades impróprios ou inadequados a determinadas faixas etárias, o fornecedor deve observar a classificação indicativa, oferecer ferramentas efetivas de supervisão parental e adotar medidas de segurança desde a concepção e por padrão. A aferição pode ser necessária para a efetividade dessas medidas ou de outras obrigações legais.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "risco moderado",
+        "classificacao indicativa",
+        "supervisao parental"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "risco-alto",
+      "categoria": "nivel_risco",
+      "titulo": "Alto risco: verificação de idade obrigatória antes do acesso",
+      "resumo": "Serviços, produtos, conteúdos e funcionalidades legalmente proibidos para crianças e adolescentes — como conteúdos pornográficos, comercialização de bebidas alcoólicas e caixas de recompensa (lootboxes) em jogos eletrônicos — exigem verificação de idade por métodos de elevado grau de confiabilidade, antes da liberação do acesso.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "risco alto",
+        "proibido",
+        "lootbox",
+        "verificacao obrigatoria"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "avaliacao-risco-dimensoes",
+      "categoria": "nivel_risco",
+      "titulo": "Avaliar o risco em três dimensões (serviço, mecanismo e contexto)",
+      "resumo": "O guia recomenda avaliar em conjunto: os riscos do conteúdo/funcionalidade/serviço para privacidade, segurança e saúde de crianças e adolescentes; os riscos do próprio mecanismo de aferição (inclusive dados biométricos); e os riscos do contexto — interação social, contato com desconhecidos, aliciamento, exposição a conteúdo proibido e uso excessivo ou compulsivo.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "avaliacao de risco",
+        "aliciamento",
+        "uso compulsivo"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "metodo-verificacao",
+      "categoria": "metodo",
+      "titulo": "Verificação de idade: comprovação com elevado grau de confiabilidade",
+      "resumo": "A verificação comprova, com elevado grau de confiabilidade, a idade ou faixa etária — por exemplo, validação de documentos oficiais ou credenciais digitais verificáveis. É exigida em contextos de maior risco e para complementar estimativa/inferência quando o resultado é incerto, contestado ou divergente do sinal de idade.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "verificacao",
+        "documento",
+        "credencial verificavel"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "metodo-estimativa",
+      "categoria": "metodo",
+      "titulo": "Estimativa de idade: idade provável por biometria, comportamento ou capacidade",
+      "resumo": "A estimativa determina a idade provável ou a faixa etária por análise de características biométricas, comportamentais ou testes de capacidade, sem necessariamente estabelecer a idade exata.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "estimativa",
+        "biometria",
+        "facial"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "metodo-inferencia",
+      "categoria": "metodo",
+      "titulo": "Inferência de idade: dedução indireta por contexto",
+      "resumo": "A inferência deduz indiretamente a faixa etária a partir de informações contextuais, como histórico educacional, dados de consumo ou padrões de utilização de serviços digitais. Não indica a idade exata.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "inferencia",
+        "contexto"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "afericao-em-camadas",
+      "categoria": "metodo",
+      "titulo": "Aferição em camadas: começar pelo menor impacto à privacidade",
+      "resumo": "Sempre que necessário, os mecanismos devem ser combinados em aferição em camadas: começar pelo método de menor impacto à privacidade compatível com o risco e recorrer a mecanismos adicionais quando o resultado for inconclusivo, insuficiente ou contestado.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "camadas",
+        "privacidade"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "estimativa-como-verificacao",
+      "categoria": "metodo",
+      "titulo": "Estimativa pode atender à verificação com três condições cumulativas",
+      "resumo": "Métodos de estimativa podem atender aos requisitos de verificação se: (1) tiverem elevado grau de confiabilidade, com desempenho conhecido, testado e documentado, inclusive margem de erro entre grupos demográficos; (2) produzirem resultado no momento em que a aferição é exigida; e (3) adotarem margem de segurança (buffer etário) adequada, com etapa suplementar para quem estiver nessa faixa.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "estimativa",
+        "buffer",
+        "margem de seguranca"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "inferencia-so-complementar",
+      "categoria": "metodo",
+      "titulo": "Inferência por observação prolongada só como camada complementar",
+      "resumo": "Inferência baseada em observação prolongada do comportamento só pode ser usada de forma complementar: durante o período de observação, crianças e adolescentes poderiam ficar expostos a conteúdos inadequados, além do tratamento excessivo de dados. Nunca como meio principal ou único em alto risco.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "inferencia",
+        "complementar"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "autodeclaracao-insuficiente",
+      "categoria": "metodo",
+      "titulo": "Autodeclaração não é método confiável e é vedada para conteúdo proibido",
+      "resumo": "Data de nascimento digitada ou simples confirmação de maioridade dependem só do usuário e são facilmente contornáveis. O ECA Digital veda a autodeclaração como aferição para acesso a conteúdos, produtos, serviços e funcionalidades proibidos para crianças e adolescentes; ela pode integrar etapas iniciais, especialmente quando já permite adotar as medidas de proteção.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "autodeclaracao",
+        "data de nascimento"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "documento-numero-insuficiente",
+      "categoria": "metodo",
+      "titulo": "Só o número de CPF/RG não comprova a idade de quem informa",
+      "resumo": "Solicitar apenas o número de CPF, RG ou outro documento oficial não basta: a existência de documento válido não comprova, por si só, que quem forneceu os dados é o titular.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "cpf",
+        "rg",
+        "documento"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "req-proporcionalidade",
+      "categoria": "requisito_geral",
+      "titulo": "Requisito geral 1 — Proporcionalidade",
+      "resumo": "Um dos seis requisitos gerais do decreto regulamentador: a aferição deve ser proporcional ao risco do serviço, da funcionalidade e do contexto — nem coleta excessiva em baixo risco, nem método fraco em alto risco.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "proporcionalidade",
+        "requisitos gerais"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "req-acuracia-robustez",
+      "categoria": "requisito_geral",
+      "titulo": "Requisito geral 2 — Acurácia, robustez e confiabilidade",
+      "resumo": "As soluções devem produzir resultados precisos e consistentes e resistir a tentativas de fraude. O guia orienta mensurar e documentar métricas de desempenho, reavaliar periodicamente os métodos e adotar medidas antifraude como autenticação multifator e prova de vivacidade; em serviços proibidos, falha técnica mantém o acesso bloqueado até a confirmação da idade.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "acuracia",
+        "robustez",
+        "fraude",
+        "vivacidade"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "req-privacidade",
+      "categoria": "requisito_geral",
+      "titulo": "Requisito geral 3 — Privacidade e proteção de dados pessoais",
+      "resumo": "Tratar apenas o atributo etário necessário; vedados uso secundário dos dados (art. 13 do ECA Digital), rastreabilidade e compartilhamento contínuo, automatizado e irrestrito. Imagens e cópias de documentos devem ser eliminadas de modo imediato e irreversível (art. 24, §3º, do Decreto). Recomendam-se credenciais verificáveis, atributos tokenizados, provas de conhecimento zero e separação entre sistemas de aferição e de publicidade/personalização/treinamento de modelos.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "privacidade",
+        "minimizacao",
+        "eliminacao",
+        "uso secundario"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "req-inclusao",
+      "categoria": "requisito_geral",
+      "titulo": "Requisito geral 4 — Inclusão e não discriminação",
+      "resumo": "Oferecer métodos alternativos de aferição, avaliar vieses algorítmicos considerando fatores como gênero e raça/etnia e garantir acessibilidade a dispositivos com menor capacidade ou conexões limitadas.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "inclusao",
+        "vies",
+        "acessibilidade"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "req-transparencia-auditabilidade",
+      "categoria": "requisito_geral",
+      "titulo": "Requisito geral 5 — Transparência e auditabilidade",
+      "resumo": "Informar de forma clara os mecanismos utilizados, os dados tratados e as consequências da aferição; disponibilizar canais de contestação; documentar procedimentos e testes; e manter registros auditáveis sem armazenar dados biométricos ou documentais para esse fim.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "transparencia",
+        "auditabilidade",
+        "contestacao"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "req-interoperabilidade",
+      "categoria": "requisito_geral",
+      "titulo": "Requisito geral 6 — Interoperabilidade",
+      "resumo": "Estruturar soluções que comuniquem apenas o atributo etário estritamente necessário e permitam integração entre sistemas, sem a formação de bases integradas extensas.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "interoperabilidade",
+        "sinal de idade"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "idade-nao-identidade",
+      "categoria": "privacidade",
+      "titulo": "Aferir idade não é verificar identidade",
+      "resumo": "Se a finalidade é confirmar 18 anos ou mais (ou determinada faixa etária), não é necessário conhecer o nome nem a idade exata. O tratamento deve limitar-se às informações indispensáveis à comprovação da condição etária, preferindo tecnologias que não revelem dados adicionais nem permitam rastreamento.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "identidade",
+        "minimizacao",
+        "rastreamento"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "publicidade-perfilamento",
+      "categoria": "privacidade",
+      "titulo": "Dados de crianças e adolescentes não podem alimentar perfilamento publicitário",
+      "resumo": "Conhecer a faixa etária viabiliza cumprir a proibição de usar dados pessoais de crianças e adolescentes para perfilamento com fins de direcionamento de publicidade comercial, além de supervisão parental e prevenção do uso excessivo ou compulsivo.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "publicidade",
+        "perfilamento"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "cadeia-dois-niveis",
+      "categoria": "responsabilidade",
+      "titulo": "Cadeia de responsabilidades em dois níveis (art. 15 do ECA Digital)",
+      "resumo": "O ECA Digital prevê responsabilidades compartilhadas em dois níveis: primeiro, lojas de aplicativos e sistemas operacionais fazem a aferição inicial e disponibilizam um sinal de idade; depois, os demais fornecedores recebem e processam o sinal e adotam as medidas de proteção da faixa etária.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "cadeia",
+        "loja de aplicativos",
+        "sistema operacional"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "sinal-de-idade",
+      "categoria": "responsabilidade",
+      "titulo": "Sinal de idade: só o atributo etário necessário, sem nascimento exato nem identidade",
+      "resumo": "O sinal de idade indica, por exemplo, 18 anos ou mais ou a faixa etária, e é disponibilizado aos demais fornecedores por interfaces entre sistemas. É vedado enviar data de nascimento exata, identidade civil ou dados de perfilamento. O usuário deve ser informado sobre emissão e envio do sinal e pode contestá-lo.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "sinal de idade",
+        "api"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "segundo-nivel-responsabilidade",
+      "categoria": "responsabilidade",
+      "titulo": "Receber o sinal não dispensa o fornecedor de responsabilidade",
+      "resumo": "Redes sociais, jogos eletrônicos, comércio eletrônico e outros serviços devem processar o sinal e adotar as medidas correspondentes; dependendo dos riscos, das obrigações legais e da confiabilidade do sinal, pode ser necessária aferição complementar. Fornecedores de menor porte ou de menor risco podem ser dispensados do recebimento do sinal (regulação assimétrica).",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "segundo nivel",
+        "afericao complementar",
+        "menor porte"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "divergencia-menor-idade",
+      "categoria": "responsabilidade",
+      "titulo": "Divergência: prevalece a informação de menor idade; contestação assegurada",
+      "resumo": "Em divergência entre o sinal recebido e a aferição do próprio fornecedor, prevalece a informação indicativa da menor idade, como medida de proteção. Em todos os casos, o usuário pode contestar e corrigir resultados imprecisos.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "divergencia",
+        "contestacao"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "prestadora-afericao",
+      "categoria": "responsabilidade",
+      "titulo": "Contratar prestadora de aferição não transfere a responsabilidade",
+      "resumo": "Ao contratar prestadoras de serviços de aferição, os fornecedores devem avaliar a solução técnica e sua conformidade com a legislação, pois continuam responsáveis pelo cumprimento do ECA Digital.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "prestadora",
+        "terceiro",
+        "fornecedor"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "redes-sociais-16-18",
+      "categoria": "responsabilidade",
+      "titulo": "Redes sociais: vínculo com responsável até 16 anos; supervisão parental até 18",
+      "resumo": "Nas redes sociais, a informação etária permite identificar contas que devem estar vinculadas às dos responsáveis legais, obrigação que se estende até o adolescente completar 16 anos, e assegurar ferramentas de supervisão parental até os 18 anos.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "rede social",
+        "16 anos",
+        "supervisao parental"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "tec-estimativa-facial",
+      "categoria": "tecnologia",
+      "titulo": "Estimativa facial: vivacidade, anti-deepfake, buffer e eliminação imediata",
+      "resumo": "Sistemas de estimativa facial devem resistir a tentativas reiteradas de burla (bloqueando após tentativas malsucedidas), adotar prova de vivacidade e proteção contra imagens sintéticas e deepfakes, aplicar margem de segurança etária proporcional ao risco, vincular o resultado à conta e eliminar os dados biométricos imediatamente após a aferição.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "estimativa facial",
+        "deepfake",
+        "biometria"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "tec-verificacao-documental",
+      "categoria": "tecnologia",
+      "titulo": "Verificação documental: autenticidade do documento e eliminação da imagem",
+      "resumo": "A verificação documental deve confirmar autenticidade, integridade e validade do documento (ex.: elementos de segurança), tratar apenas o dado relativo à idade e eliminar de forma imediata e irreversível a imagem e a cópia do documento.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "verificacao documental",
+        "documento"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "tec-credenciais-verificaveis",
+      "categoria": "tecnologia",
+      "titulo": "Credenciais verificáveis: só o atributo etário, com provas de conhecimento zero",
+      "resumo": "Credenciais verificáveis são declarações digitais assinadas por emissor confiável, público ou privado, contendo apenas o atributo etário necessário (ex.: maior de 18 anos), reutilizáveis entre serviços sem reapresentar documentos. Privilegiar provas de conhecimento zero que impeçam rastreamento.",
+      "fonte_nome": "Mattos Filho (análise do guia)",
+      "fonte_url": "https://www.mattosfilho.com.br/unico/anpd-publica-guia-mecanismos/",
+      "fonte_data": "2026-12-10",
+      "temas": [
+        "credencial verificavel",
+        "conhecimento zero"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "tecnologias-nao-chanceladas",
+      "categoria": "contexto",
+      "titulo": "Tecnologias citadas no guia não são validadas nem chanceladas pela ANPD",
+      "resumo": "A ANPD ressalta que as tecnologias citadas exemplificativamente no guia — como estimativa facial, verificação documental e credenciais verificáveis — não estão validadas ou chanceladas pela Agência.",
+      "fonte_nome": "Pinheiro Neto Advogados (alerta)",
+      "fonte_url": "https://www.pinheironeto.com.br/conhecimento-juridico/alerta/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-detalha-os-requisitos-para-cumprir-o-eca-digital",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "chancela",
+        "tecnologia"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "participacao-publica",
+      "categoria": "contexto",
+      "titulo": "Guia passou por tomada de subsídios com 74 contribuições",
+      "resumo": "A versão preliminar do guia foi submetida a tomada de subsídios e recebeu 74 contribuições entre 22 de maio e 9 de julho de 2026; o texto final consolida as orientações preliminares de março de 2026.",
+      "fonte_nome": "ANPD (gov.br)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes",
+      "fonte_data": "2026-12-09",
+      "temas": [
+        "tomada de subsidios",
+        "participacao"
+      ],
+      "status": "confirmada",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "av-paginas-guia",
+      "categoria": "contexto",
+      "titulo": "Extensão do guia (número de páginas)",
+      "resumo": "Uma fonte secundária em inglês menciona 107 páginas; não confirmado na fonte oficial lida. Não usar como fato.",
+      "fonte_nome": "Fonte secundária não confirmada",
+      "fonte_url": "",
+      "fonte_data": "2026-12-13",
+      "temas": [
+        "paginas"
+      ],
+      "status": "a_verificar",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "av-sancoes-especificas",
+      "categoria": "prazo",
+      "titulo": "Sanções específicas por descumprimento da aferição",
+      "resumo": "Valores e sanções específicas aplicáveis ao descumprimento dos mecanismos de aferição não foram confirmados nas fontes lidas para esta base. Não usar como fato.",
+      "fonte_nome": "Sem fonte confirmada",
+      "fonte_url": "",
+      "fonte_data": "2026-12-13",
+      "temas": [
+        "sancao",
+        "multa"
+      ],
+      "status": "a_verificar",
+      "versao": "2026.12.13"
+    },
+    {
+      "id": "av-sinal-gratuito",
+      "categoria": "responsabilidade",
+      "titulo": "Gratuidade do sinal de idade via APIs",
+      "resumo": "Resumo de fonte secundária sugere fornecimento gratuito do sinal por APIs seguras; não confirmado no texto oficial lido. Não usar como fato.",
+      "fonte_nome": "Fonte secundária não confirmada",
+      "fonte_url": "",
+      "fonte_data": "2026-12-13",
+      "temas": [
+        "sinal",
+        "gratuito"
+      ],
+      "status": "a_verificar",
+      "versao": "2026.12.13"
+    }
+  ]
+}
