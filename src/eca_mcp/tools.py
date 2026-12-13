@@ -11,7 +11,7 @@ import json
 from datetime import date
 
 from .rate_limit import LIMITER, RateLimitError
-from .sanitize import sanitize_text, wrap_dados
+from .sanitize import CABECALHO_DADOS, sanitize_obj, sanitize_text, wrap_dados
 from .snapshot import RISCOS_POR_METODO, SnapshotStore, cortar_resposta, prazos, resumir_registro
 from .validation import BuscaArgs, ChecklistArgs, MetodosArgs, PrazosArgs
 
@@ -31,8 +31,9 @@ def _erro(tool: str, mensagem: str) -> str:
 
 
 def _ok(tool: str, payload: dict) -> str:
-    texto = json.dumps({"tool": tool, **payload}, ensure_ascii=False, indent=2)
-    return wrap_dados(cortar_resposta(texto))
+    # sanitize_obj em tudo + teto contando o cabeçalho M4 (auditoria 13/12)
+    texto = json.dumps(sanitize_obj({"tool": tool, **payload}), ensure_ascii=False, indent=2)
+    return wrap_dados(cortar_resposta(texto, reservar=len(CABECALHO_DADOS.encode("utf-8")) + 1))
 
 
 def _gate(tool: str) -> str | None:

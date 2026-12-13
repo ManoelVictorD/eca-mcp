@@ -26,6 +26,9 @@ def main(argv: list[str] | None = None) -> int:
 
         print(f"eca-mcp {__version__}")
         return 0
+    if not (1 <= args.port <= 65535):
+        print(f"ERRO: porta inválida: {args.port}", file=sys.stderr)
+        return 2
     if args.transport != "stdio" and args.host not in ("127.0.0.1", "localhost", "::1"):
         print(
             "ERRO: o transporte HTTP/SSE só escuta em localhost por padrão. "

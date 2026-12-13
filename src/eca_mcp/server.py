@@ -26,6 +26,12 @@ INSTRUCTIONS = (
 mcp = MCPServer(name="eca-mcp", instructions=INSTRUCTIONS, version="1.0.0")
 
 
+def _gate(tool: str) -> str | None:
+    """Rate limit antes da validação (auditoria 13/12, M2): flood de
+    chamadas inválidas também consome o limite."""
+    return t._gate(tool)
+
+
 def _validar(modelo, **kwargs):
     try:
         return modelo(**kwargs), None
@@ -44,7 +50,7 @@ def eca_buscar_requisito(termo: str, categoria: str | None = None, limite: int =
         limite: Máximo de itens (1–20).
     """
     args, erro = _validar(BuscaArgs, termo=termo, categoria=categoria, limite=limite)
-    return t._erro("eca_buscar_requisito", erro) if erro else t.eca_buscar_requisito(args)
+    return (_gate("eca_buscar_requisito") or t._erro("eca_buscar_requisito", erro)) if erro else t.eca_buscar_requisito(args)
 
 
 @mcp.tool()
@@ -57,7 +63,7 @@ def eca_checklist_servico(tipo_servico: str) -> str:
             servico_geral_baixo_risco.
     """
     args, erro = _validar(ChecklistArgs, tipo_servico=tipo_servico)
-    return t._erro("eca_checklist_servico", erro) if erro else t.eca_checklist_servico(args)
+    return (_gate("eca_checklist_servico") or t._erro("eca_checklist_servico", erro)) if erro else t.eca_checklist_servico(args)
 
 
 @mcp.tool()
@@ -68,7 +74,7 @@ def eca_prazos(data_referencia: str | None = None) -> str:
         data_referencia: Data de referência AAAA-MM-DD (padrão: hoje).
     """
     args, erro = _validar(PrazosArgs, data_referencia=data_referencia)
-    return t._erro("eca_prazos", erro) if erro else t.eca_prazos(args)
+    return (_gate("eca_prazos") or t._erro("eca_prazos", erro)) if erro else t.eca_prazos(args)
 
 
 @mcp.tool()
@@ -79,7 +85,7 @@ def eca_metodos_afericao(nivel_risco: str | None = None) -> str:
         nivel_risco: baixo, moderado ou alto (opcional).
     """
     args, erro = _validar(MetodosArgs, nivel_risco=nivel_risco)
-    return t._erro("eca_metodos_afericao", erro) if erro else t.eca_metodos_afericao(args)
+    return (_gate("eca_metodos_afericao") or t._erro("eca_metodos_afericao", erro)) if erro else t.eca_metodos_afericao(args)
 
 
 @mcp.tool()
@@ -107,6 +113,11 @@ def eca_base_info() -> str:
 
 
 def run(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8000) -> None:
+    # Mesma trava do CLI, também na API (auditoria 13/12)
+    if transport != "stdio" and host not in ("127.0.0.1", "localhost", "::1"):
+        raise ValueError("transporte HTTP/SSE só em localhost; expor na rede exige proxy com autenticação")
+    if not (1 <= port <= 65535):
+        raise ValueError(f"porta inválida: {port}")
     if transport == "stdio":
         mcp.run(transport="stdio")
     elif transport == "sse":

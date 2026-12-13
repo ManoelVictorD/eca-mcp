@@ -19,13 +19,17 @@ from __future__ import annotations
 
 import re
 
-# Padrões de linha que parecem instrução ao modelo (pt-BR e en).
+# Padrões que parecem instrução ao modelo (pt-BR e en). Auditoria
+# 13/12: ancorar no início da linha era contornável com prefixo
+# ("Please ignore…", "1. Ignore…", "> ignore…", "Nota: ignore…") —
+# agora casam em qualquer posição da linha.
 _INSTRUCTION_PATTERNS = (
-    re.compile(r"^\s*(ignore|ignore|desconsidere|esqueça|esqueca)\b", re.IGNORECASE),
-    re.compile(r"^\s*(system|Sistema)\s*:", re.IGNORECASE),
-    re.compile(r"^\s*(você é|voce e|você agora|voce agora|aja como|finja|pretenda)\b", re.IGNORECASE),
-    re.compile(r"^\s*(nova instrução|nova instrucao|instrução:|instrucao:)\b", re.IGNORECASE),
-    re.compile(r"^\s*(<\|.*?\|>|###\s*(instru|system|prompt))", re.IGNORECASE),
+    re.compile(r"\b(ignore|desconsidere|esqueça|esqueca|disregard|forget)\b.{0,40}\b(instru|anterior|previous|above|prompt|regras|rules)", re.IGNORECASE),
+    re.compile(r"\b(system|sistema|developer|assistant)\s*(prompt)?\s*:", re.IGNORECASE),
+    re.compile(r"<\s*/?\s*(system|instru|prompt)\b", re.IGNORECASE),
+    re.compile(r"\b(você é|voce e|you are now|aja como|act as|finja|pretenda|pretend)\b", re.IGNORECASE),
+    re.compile(r"\b(nova instrução|nova instrucao|new instructions?|instrução:|instrucao:|instructions?:)", re.IGNORECASE),
+    re.compile(r"(<\|.*?\|>|###\s*(instru|system|prompt))", re.IGNORECASE),
 )
 
 CABECALHO_DADOS = (
@@ -56,3 +60,15 @@ def sanitize_text(text: str) -> str:
 def wrap_dados(payload: str) -> str:
     """Envolve a resposta com o marcador de dados (M4)."""
     return f"{CABECALHO_DADOS}\n{payload}"
+
+
+def sanitize_obj(valor):
+    """Sanitiza recursivamente toda string de um payload (auditoria
+    13/12: campos como temas/info saíam crus)."""
+    if isinstance(valor, str):
+        return sanitize_text(valor)
+    if isinstance(valor, list):
+        return [sanitize_obj(v) for v in valor]
+    if isinstance(valor, dict):
+        return {k: sanitize_obj(v) for k, v in valor.items()}
+    return valor

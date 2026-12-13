@@ -60,3 +60,7 @@ skips = ["B101"]
 [tool.mypy]
 python_version = "3.12"
 strict = false
+
+# Auditoria 13/12: sem isto, wheel/sdist subia sem a base data/.
+[tool.setuptools.data-files]
+"share/eca-mcp/data" = ["data/snapshot.json", "data/snapshot.meta.json"]

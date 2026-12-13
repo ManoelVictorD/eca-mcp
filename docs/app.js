@@ -49,7 +49,7 @@ function mostrar(itens, vazio) {
     const fonte = el("p", null, "fonte");
     fonte.appendChild(document.createTextNode("Fonte: " + r.fonte_nome + " · " + r.fonte_data + " · base " + r.versao + " · "));
     const a = el("a", "abrir fonte");
-    a.href = r.fonte_url;
+    a.href = typeof r.fonte_url === "string" && r.fonte_url.startsWith("https://") ? r.fonte_url : "#";
     a.rel = "noopener noreferrer";
     fonte.appendChild(a);
     card.appendChild(fonte);
@@ -96,8 +96,16 @@ async function iniciar() {
   document.getElementById("busca").addEventListener("input", buscar);
   document.getElementById("btn-checklist").addEventListener("click", checklist);
   document.getElementById("btn-prazos").addEventListener("click", prazos);
-  const resp = await fetch("data/snapshot.json");
-  base = await resp.json();
+  try {
+    const resp = await fetch("data/snapshot.json");
+    if (!resp.ok) throw new Error("snapshot indisponível");
+    base = await resp.json();
+  } catch {
+    // Sem rejeição não tratada no console (A39, auditoria 13/12)
+    document.getElementById("grade-ferramentas").appendChild(
+      el("p", "Base de dados indisponível no momento. Recarregue a página.", "dica"));
+    return;
+  }
   document.getElementById("num-confirmados").textContent = String(confirmados().length);
   document.getElementById("num-versao").textContent = base.versao;
   document.getElementById("rodape-versao").textContent = base.versao;

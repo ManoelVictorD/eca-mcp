@@ -12,7 +12,12 @@ import argparse
 import collections
 import hashlib
 import json
+import os
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+from eca_mcp.snapshot import validar_snapshot  # noqa: E402
 
 
 def _hash(registro: dict) -> str:
@@ -38,6 +43,13 @@ def main() -> int:
     dados["versao"] = args.nova_versao
     for r in dados["registros"]:
         r["versao"] = args.nova_versao
+    # Validar antes de gravar (auditoria 13/12) e hash DEPOIS do bump
+    # de versão (antes, o diff seguinte marcava tudo como alterado).
+    problemas = validar_snapshot(dados)
+    if problemas:
+        print("base inválida, nada gravado: " + "; ".join(problemas), file=sys.stderr)
+        return 1
+    antigos = {r["id"]: _hash(r) for r in dados["registros"]}
     por = collections.Counter(r["categoria"] for r in dados["registros"])
     meta = {
         **meta_antigo,
@@ -55,8 +67,10 @@ def main() -> int:
             "notas": args.notas,
         },
     }
-    snap_path.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for caminho, conteudo in ((snap_path, dados), (meta_path, meta)):
+        tmp = caminho.with_suffix(".tmp")
+        tmp.write_text(json.dumps(conteudo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        os.replace(tmp, caminho)  # escrita atômica
     print(f"base versionada: {args.nova_versao} (+{len(adicionados)} ~{len(alterados)} -{len(removidos)})")
     return 0
 

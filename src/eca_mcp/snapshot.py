@@ -11,9 +11,10 @@ import json
 import re
 import unicodedata
 from datetime import date
+from urllib.parse import urlparse
 from pathlib import Path
 
-from .sanitize import sanitize_text
+from .sanitize import sanitize_obj, sanitize_text
 
 MAX_RESPONSE_BYTES = 1_000_000
 CATEGORIAS_VALIDAS = {
@@ -141,7 +142,13 @@ RISCOS_POR_METODO = {
 
 
 def _data_dir() -> Path:
-    return Path(__file__).resolve().parent.parent.parent / "data"
+    raiz = Path(__file__).resolve().parent.parent.parent / "data"
+    if (raiz / "snapshot.json").exists():
+        return raiz
+    import sys
+
+    instalado = Path(sys.prefix) / "share" / "eca-mcp" / "data"
+    return instalado if (instalado / "snapshot.json").exists() else raiz
 
 
 def _norm(texto: str) -> str:
@@ -160,17 +167,34 @@ def validar_registro(registro: dict) -> list[str]:
         problemas.append(f"registro {rid}: categoria inválida: {registro.get('categoria')}")
     if registro.get("status") not in STATUS_VALIDOS:
         problemas.append(f"registro {rid}: status inválido: {registro.get('status')}")
-    url = str(registro.get("fonte_url", ""))
-    if registro.get("status") == "confirmada" and not url.startswith("https://"):
-        problemas.append(f"registro {rid}: confirmada exige fonte_url HTTPS")
-    if url and not url.startswith("https://"):
-        problemas.append(f"registro {rid}: fonte_url deve ser HTTPS")
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(registro.get("fonte_data", ""))):
-        problemas.append(f"registro {rid}: fonte_data fora do formato AAAA-MM-DD")
+    url = registro.get("fonte_url", "")
+    # Auditoria 13/12: "https://" sem host passava; data 2026-99-99
+    # passava (só formato); temas/tamanhos não eram validados e um
+    # temas=123 derrubava buscar() com TypeError.
+    url_ok = isinstance(url, str) and urlparse(url).scheme == "https" and bool(urlparse(url).netloc)
+    if registro.get("status") == "confirmada" and not url_ok:
+        problemas.append(f"registro {rid}: confirmada exige fonte_url HTTPS com host")
+    if url and not url_ok:
+        problemas.append(f"registro {rid}: fonte_url deve ser HTTPS com host")
+    try:
+        date.fromisoformat(str(registro.get("fonte_data", "")))
+    except ValueError:
+        problemas.append(f"registro {rid}: fonte_data não é uma data real AAAA-MM-DD")
+    temas = registro.get("temas", [])
+    if not isinstance(temas, list) or len(temas) > 20 or any(
+        not isinstance(t, str) or len(t) > 80 for t in temas
+    ):
+        problemas.append(f"registro {rid}: temas deve ser lista de até 20 textos curtos")
+    for campo, teto in (("titulo", 300), ("resumo", 4000), ("fonte_nome", 200), ("id", 100)):
+        valor = registro.get(campo)
+        if isinstance(valor, str) and len(valor) > teto:
+            problemas.append(f"registro {rid}: {campo} acima de {teto} caracteres")
     return problemas
 
 
 def validar_snapshot(dados: dict) -> list[str]:
+    if not isinstance(dados, dict):
+        return ["snapshot não é um objeto JSON"]
     problemas: list[str] = []
     if dados.get("formato") != "eca-mcp-base/1":
         problemas.append(f"formato desconhecido: {dados.get('formato')}")
@@ -195,10 +219,15 @@ def validar_snapshot(dados: dict) -> list[str]:
 class SnapshotStore:
     def __init__(self, data_dir: Path | None = None) -> None:
         self.data_dir = data_dir or _data_dir()
+        for nome in ("snapshot.json", "snapshot.meta.json"):
+            if (self.data_dir / nome).stat().st_size > 5_000_000:
+                raise ValueError(f"base inválida: {nome} acima do teto de 5 MB")
         with open(self.data_dir / "snapshot.json", encoding="utf-8") as f:
             self.dados: dict = json.load(f)
         with open(self.data_dir / "snapshot.meta.json", encoding="utf-8") as f:
             self.meta: dict = json.load(f)
+        if not isinstance(self.meta, dict):
+            raise ValueError("base inválida: snapshot.meta.json não é um objeto JSON")
         problemas = validar_snapshot(self.dados)
         if problemas:
             raise ValueError("base inválida: " + "; ".join(problemas))
@@ -209,11 +238,14 @@ class SnapshotStore:
 
     def buscar(self, termo: str, categoria: str | None = None, limite: int = 10) -> list[dict]:
         termo_norm = _norm(termo.strip())
+        if not termo_norm:
+            return []  # auditoria 13/12: emoji/CJK normalizava p/ vazio e casava tudo
         achados = []
         for r in self.confirmados:
             if categoria and r["categoria"] != categoria:
                 continue
-            hay = _norm(" ".join([r["titulo"], r["resumo"], r["fonte_nome"], " ".join(r.get("temas", []))]))
+            temas = r.get("temas") if isinstance(r.get("temas"), list) else []
+            hay = _norm(" ".join([r["titulo"], r["resumo"], r["fonte_nome"], " ".join(str(t) for t in temas)]))
             if termo_norm in hay:
                 achados.append(r)
         return achados[:limite]
@@ -237,7 +269,8 @@ class SnapshotStore:
         }
 
     def info(self) -> dict:
-        return {
+        # sanitize_obj: nenhum campo sai cru (auditoria 13/12, M4)
+        return sanitize_obj({
             "versao": self.dados.get("versao"),
             "gerado_em": self.dados.get("gerado_em"),
             "formato": self.dados.get("formato"),
@@ -250,7 +283,7 @@ class SnapshotStore:
                 {"id": r["id"], "titulo": r["titulo"], "motivo": r["resumo"]} for r in self.a_verificar
             ],
             "aviso": self.dados.get("aviso"),
-        }
+        })
 
 
 def prazos(data_referencia: date) -> dict:
@@ -287,12 +320,14 @@ def resumir_registro(registro: dict) -> dict:
     for campo in campos:
         if campo in registro and registro[campo] not in (None, "", [], {}):
             valor = registro[campo]
-            out[campo] = sanitize_text(valor) if isinstance(valor, str) else valor
+            out[campo] = sanitize_obj(valor)
     return out
 
 
-def cortar_resposta(texto: str) -> str:
+def cortar_resposta(texto: str, reservar: int = 0) -> str:
     encoded = texto.encode("utf-8")
-    if len(encoded) <= MAX_RESPONSE_BYTES:
+    if len(encoded) + reservar <= MAX_RESPONSE_BYTES:
         return texto
-    return encoded[:MAX_RESPONSE_BYTES].decode("utf-8", errors="ignore") + "\n\n[resposta cortada no teto de 1 MB (M3)]"
+    sufixo = "\n\n[resposta cortada no teto de 1 MB (M3)]"
+    orcamento = MAX_RESPONSE_BYTES - reservar - len(sufixo.encode("utf-8"))
+    return encoded[:orcamento].decode("utf-8", errors="ignore") + sufixo
