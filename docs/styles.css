@@ -53,3 +53,11 @@ main{max-width:1080px;margin:0 auto;padding:28px 24px 48px}
 .item .fonte a{color:var(--indigo)}
 .codigo{background:var(--indigo-escuro);color:#e0e7ff;border-radius:14px;padding:18px;overflow:auto}
 .rodape{border-top:1px solid var(--borda);color:var(--muted);text-align:center;padding:20px}
+
+/* Personalidade onda 2 (16/12/2026): caderno de proteção — quebra o esqueleto gêmeo dos MCPs. */
+
+body{background:#fff8ec;background-image:radial-gradient(#f3d9a4 1.2px,transparent 1.3px);background-size:22px 22px}
+h1,h2{letter-spacing:-.02em} .marca-selo{border-radius:999px;transform:rotate(-3deg)}
+.hero-cartao{border:2px dashed #0a7a5c;border-radius:24px}
+.cartao-ferramenta,.numeros>*{border-radius:20px;border:2px solid #ffe1a8}
+.botao{border-radius:999px}
