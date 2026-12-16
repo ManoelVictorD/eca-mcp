@@ -3,4 +3,4 @@
 # e rodar `pip-audit -r requirements.txt` antes de commitar.
 mcp==2.3.0
 pydantic==2.14.4
-httpx==0.28.1
+httpx==0.29.0
