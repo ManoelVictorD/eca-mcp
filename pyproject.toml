@@ -64,3 +64,16 @@ strict = false
 # Auditoria 13/12: sem isto, wheel/sdist subia sem a base data/.
 [tool.setuptools.data-files]
 "share/eca-mcp/data" = ["data/snapshot.json", "data/snapshot.meta.json"]
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+# Medido em 16/12/2026 (onda 4); ratchet: subir, nunca descer sem prova.
+fail_under = 93
+show_missing = true
+
+[tool.mutmut]
+source_paths = ["src"]
+also_copy = ["data", "docs"]
+pytest_add_cli_args_test_selection = ["tests/test_adversarial.py"]
