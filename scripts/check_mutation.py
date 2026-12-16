@@ -2,6 +2,7 @@
 
 Lê mutants/mutmut-cicd-stats.json (mutmut export-cicd-stats).
 """
+
 import json
 import sys
 from pathlib import Path
