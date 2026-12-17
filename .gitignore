@@ -26,3 +26,7 @@ coverage/
 reports/
 mutants/
 .stryker-tmp/
+
+# Caches de ferramenta (nunca versionar)
+.mypy_cache/
+.ruff_cache/
