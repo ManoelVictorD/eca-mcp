@@ -5,6 +5,7 @@ A suíte adversarial já exercita as duas técnicas de verdade
 snapshot adulterado é rejeitado). Aqui a relação é travada:
 injection nunca vira instrução e proveniência quebrada nunca passa.
 """
+
 from pathlib import Path
 
 TESTE_ADVERSARIAL = Path(__file__).with_name("test_adversarial.py")
