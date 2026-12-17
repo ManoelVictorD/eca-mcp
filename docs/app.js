@@ -101,11 +101,22 @@ async function iniciar() {
     if (!resp.ok) throw new Error("snapshot indisponível");
     base = await resp.json();
   } catch {
-    // Sem rejeição não tratada no console (A39, auditoria 13/12)
-    document.getElementById("grade-ferramentas").appendChild(
-      el("p", "Base de dados indisponível no momento. Recarregue a página.", "dica"));
+    // Sem rejeição não tratada no console (A39, auditoria 13/12).
+    // Estado de erro (A95) com recuperação: recarregar a página.
+    const carregandoErro = document.getElementById("estado-carregando");
+    if (carregandoErro) carregandoErro.remove();
+    const erro = el("div", null, "estado-erro");
+    erro.setAttribute("role", "alert");
+    erro.appendChild(el("p", "Base de dados indisponível no momento."));
+    const btn = el("button", "Recarregar a página", "botao botao-indigo");
+    btn.type = "button";
+    btn.addEventListener("click", () => window.location.reload());
+    erro.appendChild(btn);
+    document.querySelector("main").prepend(erro);
     return;
   }
+  const carregando = document.getElementById("estado-carregando");
+  if (carregando) carregando.remove();
   document.getElementById("num-confirmados").textContent = String(confirmados().length);
   document.getElementById("num-versao").textContent = base.versao;
   document.getElementById("rodape-versao").textContent = base.versao;

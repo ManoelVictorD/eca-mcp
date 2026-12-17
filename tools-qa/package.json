@@ -1,0 +1,11 @@
+{
+  "name": "eca-mcp-tools-qa",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ferramentas de QA visual (axe-core, playwright-core, pngjs) do job console/qa-visual — lockfile versionado, npm ci.",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.0",
+    "pngjs": "7.0.0"
+  }
+}
