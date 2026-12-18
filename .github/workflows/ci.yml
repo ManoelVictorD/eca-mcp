@@ -24,6 +24,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -255,7 +258,7 @@ jobs:
         run: python scripts/check_console.py
       - name: QA visual 3 viewports + axe + baseline + console zero + estados (A94-A96)
         run: |
-          npm ci --prefix tools-qa --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --prefix tools-qa --ignore-scripts --no-audit --no-fund
           node scripts/qa-visual.mjs
 
   zizmor:
