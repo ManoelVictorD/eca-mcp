@@ -118,3 +118,8 @@ desativado e falha a corrigir na mesma passada, nunca estado aceito.
 | AUD-07 Full stack | PASSA | CI completo no HEAD resultante desta passada |
 | AUD-08 Arsenal aplicado | PASSA | Cobertura total de linguagem e CI sempre ativo incorporados |
 | AUD-09 Cetico | PASSA | Diff conferido contra as classes; nada enfraquecido nem suprimido |
+
+Adendo ONDA G3 (mesma passada): o `if: matrix.language == 'python'`
+tinha caido tambem nos jobs build/audit/console (replace sem escopo),
+quebrando o lint (ruff nao instalado); corrigido para viver so no job
+codeql, com CI reverificado no HEAD resultante.
