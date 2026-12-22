@@ -101,8 +101,17 @@ def _rajada(base, total, concorrencia):
     return erros, tempos[int(len(tempos) * 0.95)]
 
 
+class _Servidor(ThreadingHTTPServer):
+    # O backlog padrao do socketserver e 5: com 60 conexoes simultaneas
+    # o kernel recusa conexoes antes do accept() e a rajada reprova por
+    # limite do harness, nao do artefato (CI 22/12: 5 erros em 120).
+    # Backlog maior mantem total, concorrencia e assert erros == 0.
+    request_queue_size = 128
+    daemon_threads = True
+
+
 def _servidor():
-    servidor = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
+    servidor = _Servidor(("127.0.0.1", 0), _Handler)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     return servidor, f"http://127.0.0.1:{servidor.server_address[1]}"
 
