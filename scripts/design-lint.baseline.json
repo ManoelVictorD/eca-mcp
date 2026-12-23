@@ -1,7 +1,7 @@
 {
   "criterio": "A160 design-lint ratchet",
   "nota": "Valores crus existentes na adocao. Falha se aumentar ou surgir valor novo fora desta baseline. Baixar a baseline ao migrar para token: node scripts/design-lint.mjs --update-baseline",
-  "total": 106,
+  "total": 104,
   "entradas": {
     "docs/elevacao-a11y.css|cor|#111827": 1,
     "docs/elevacao-a11y.css|cor|#fff": 1,
@@ -23,7 +23,7 @@
     "docs/styles.css|espaco|14px": 5,
     "docs/styles.css|espaco|16px": 5,
     "docs/styles.css|espaco|18px": 3,
-    "docs/styles.css|espaco|1rem": 5,
+    "docs/styles.css|espaco|1rem": 4,
     "docs/styles.css|espaco|20px": 4,
     "docs/styles.css|espaco|220px": 1,
     "docs/styles.css|espaco|24px": 3,
@@ -46,7 +46,7 @@
     "docs/styles.css|raio|18px": 1,
     "docs/styles.css|raio|20px": 1,
     "docs/styles.css|raio|24px": 1,
-    "docs/styles.css|raio|8px": 2,
+    "docs/styles.css|raio|8px": 1,
     "docs/styles.css|raio|999px": 4,
     "docs/styles.css|tipografia|font-family:system-ui,-apple-system,\"segoe ui\",roboto,sans-serif": 1,
     "docs/styles.css|tipografia|font-size:1.25rem": 1,
