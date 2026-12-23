@@ -72,3 +72,27 @@ h1,h2{letter-spacing:-.02em} .marca-selo{border-radius:999px;transform:rotate(-3
 @media (prefers-reduced-motion:reduce){.estado-carregando::before{animation:none}}
 .estado-erro{padding:.9rem 1rem;margin:0 0 1rem;border:1px solid #b91c1c;border-radius:8px;color:#7f1d1d;background:#fef2f2}
 .estado-vazio{padding:.9rem 1rem;text-align:center;opacity:.85}
+
+/* Cores forcadas (ESP-16): a aba ativa, o erro e o resultado do
+   explorador nao dependem so da paleta propria; entram cores do
+   sistema, borda e peso de fonte. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a, .item .fonte a { color: LinkText; }
+  .botao, .aba { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  .aba.ativa { background: Highlight; color: HighlightText;
+    border: 2px solid Highlight; font-weight: bold; }
+  .linha-form input, .linha-form select { background: Field;
+    color: FieldText; border: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  .cartao-tool, .item, .hero-cartao, .resultado, .numeros div {
+    background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .estado-erro { border: 2px solid Highlight; font-weight: bold; }
+  .estado-vazio, .estado-carregando { border: 1px dashed CanvasText; }
+  .marca-selo, .kicker { border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
