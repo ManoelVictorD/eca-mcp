@@ -83,7 +83,9 @@ function ativarAba(nome) {
 }
 async function iniciar() {
   const grade = document.getElementById("grade-ferramentas");
-  for (const [nome, desc] of FERRAMENTAS) {
+  // Cartoes ja vem pre-renderizados no HTML (CLS, AUD-04): so montar
+  // se a grade estiver vazia, sem duplicar nem deslocar.
+  for (const [nome, desc] of grade.children.length ? [] : FERRAMENTAS) {
     const card = el("div", null, "cartao-tool");
     card.appendChild(el("code", nome));
     card.appendChild(el("p", desc));

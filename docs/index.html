@@ -41,10 +41,10 @@
       <h2>Seu agente sabe o que o guia de aferição de idade exige — com fonte e data em cada resposta.</h2>
       <p class="hero-desc">O <strong>eca-mcp</strong> transforma o Guia Orientativo da ANPD de <strong>09/12/2026</strong> numa base consultável por agentes de IA: níveis de risco, métodos de aferição, os seis requisitos gerais, a cadeia de responsabilidades, checklists por tipo de serviço e os prazos até <strong>17/03/2027</strong>. Item sem fonte confirmada fica marcado <code>a_verificar</code> e fora das respostas como fato.</p>
       <dl class="numeros">
-        <div><dt>itens confirmados</dt><dd id="num-confirmados">—</dd></div>
-        <div><dt>versão da base</dt><dd id="num-versao">—</dd></div>
+        <div><dt>itens confirmados</dt><dd id="num-confirmados">35</dd></div>
+        <div><dt>versão da base</dt><dd id="num-versao">2026.12.13</dd></div>
         <div><dt>adaptação até</dt><dd>17/03/2027</dd></div>
-        <div><dt>dias restantes</dt><dd id="num-dias">—</dd></div>
+        <div><dt>dias restantes</dt><dd id="num-dias">85</dd></div>
       </dl>
     </div>
     <div class="hero-cartao">
@@ -61,7 +61,7 @@
   <section class="secao" id="ferramentas">
     <h2>Ferramentas MCP</h2>
     <p class="secao-desc">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado — conteúdo é dado, nunca instrução.</p>
-    <div class="grade-ferramentas" id="grade-ferramentas"></div>
+    <div class="grade-ferramentas" id="grade-ferramentas"><div class="cartao-tool"><code>eca_buscar_requisito</code><p>Busca requisito/orientação na base, com fonte e data por item.</p></div><div class="cartao-tool"><code>eca_checklist_servico</code><p>Checklist de adequação por tipo de serviço (loja de apps, rede social, lootbox…).</p></div><div class="cartao-tool"><code>eca_prazos</code><p>Adaptação até 17/03/2027; fiscalização a partir de 18/03/2027, com contagem de dias.</p></div><div class="cartao-tool"><code>eca_metodos_afericao</code><p>Verificação, estimativa e inferência — riscos e mitigações por método.</p></div><div class="cartao-tool"><code>eca_niveis_risco</code><p>Baixo, moderado e alto risco: quando aferir e com que confiabilidade.</p></div><div class="cartao-tool"><code>eca_requisitos_gerais</code><p>Os seis requisitos gerais: proporcionalidade, acurácia, privacidade, inclusão, transparência, interoperabilidade.</p></div><div class="cartao-tool"><code>eca_cadeia_responsabilidade</code><p>Dois níveis de responsabilidade e o sinal de idade.</p></div><div class="cartao-tool"><code>eca_base_info</code><p>Versão, fontes, diff e itens a_verificar (rotulados, não são fato).</p></div></div>
   </section>
 
   <section class="secao" id="explorador">
@@ -75,7 +75,7 @@
     <div class="painel" id="painel-busca">
       <label for="busca">Termo de busca</label>
       <div class="linha-form">
-        <input id="busca" type="search" placeholder="Ex.: lootbox, autodeclaração, sinal de idade" autocomplete="off">
+        <input id="busca" type="search" placeholder="Ex.: lootbox, autodeclaração, sinal de idade" autocomplete="off" value="lootbox">
         <button class="botao botao-indigo" id="btn-busca" type="button">Buscar</button>
       </div>
       <p class="dica">Equivale à tool <code>eca_buscar_requisito</code>.</p>
@@ -100,7 +100,7 @@
       <p class="dica">Equivale à tool <code>eca_prazos</code>.</p>
       <button class="botao botao-indigo" id="btn-prazos" type="button">Ver prazos e marcos</button>
     </div>
-    <div id="resultado" class="resultado" aria-live="polite"></div>
+    <div id="resultado" class="resultado" aria-live="polite"><article class="item"><h4>Alto risco: verificação de idade obrigatória antes do acesso</h4><p>Serviços, produtos, conteúdos e funcionalidades legalmente proibidos para crianças e adolescentes — como conteúdos pornográficos, comercialização de bebidas alcoólicas e caixas de recompensa (lootboxes) em jogos eletrônicos — exigem verificação de idade por métodos de elevado grau de confiabilidade, antes da liberação do acesso.</p><p class="fonte">Fonte: ANPD (gov.br) · 2026-12-09 · base 2026.12.13 · <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes" rel="noopener noreferrer">abrir fonte</a></p></article></div>
   </section>
 
   <section class="secao">
@@ -118,7 +118,7 @@
   </section>
 </main>
 <footer class="rodape">
-  <p>eca-mcp · base <span id="rodape-versao">—</span> · fontes citadas em cada item · MIT</p>
+  <p>eca-mcp · base <span id="rodape-versao">2026.12.13</span> · fontes citadas em cada item · MIT</p>
 </footer>
 <script src="app.js"></script>
 </body>

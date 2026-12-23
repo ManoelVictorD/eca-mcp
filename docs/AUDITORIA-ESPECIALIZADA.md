@@ -52,3 +52,28 @@ Cadeia referência→decisão→evidência: referência (arsenal 17/12 e
 baseline A92–A110) → decisão (acima, por tipo de projeto) →
 evidência (QA visual, axe, console zero, estados exercitados e CI
 verde no HEAD resultante deste fechamento; HEAD base ccd25c1266937e8b7c604f643401d2fb6d616826).
+
+## Correção AUD-04 em 2026-12-23: CLS do estado inicial
+
+Erro encontrado pela auditoria especializada de 23/12/2026 às 05:30: CLS de 0,304 em celular paisagem (844x390), acima do orçamento de 0,1, e cerca de 0,054 nas demais larguras, medido localmente servindo a interface de `docs/index.html`.
+
+Causa provada: o aviso de carregamento ocupava espaço no topo do conteúdo e era removido depois da busca dos dados, fazendo o hero saltar para cima. Em celular paisagem o hero inteiro está visível na primeira pintura, por isso o deslocamento era maior. Os cartões de ferramentas, os números do hero e o resultado inicial da busca também só existiam depois do JavaScript.
+
+Correção na causa, sem mudar a identidade visual e sem remover funcionalidade: o estado inicial completo passou a vir pré-renderizado no HTML, idêntico ao que o JavaScript montava, com os oito cartões de ferramentas, os números do hero, a versão da base e o resultado inicial da busca por lootbox. O aviso de carregamento virou selo flutuante fora do fluxo do layout, então a remoção dele depois da busca não desloca nada. O JavaScript não duplica os cartões pré-renderizados. O conteúdo inicial existe mesmo sem JavaScript. Teste de regressão em `tests/test_cls_estado_inicial.py`, falhando antes e passando depois.
+
+CLS antes e depois por largura, medido localmente servindo a pasta da interface:
+
+| Largura | Antes | Depois |
+|---|---|---|
+| 320 | 0,054 | 0 |
+| 390 | 0,054 | 0 |
+| 430 | 0,053 | 0 |
+| 768 | 0,052 | 0 |
+| 1024 | 0,055 | 0 |
+| 1280 | 0,037 | 0 |
+| 1440 | 0,040 | 0 |
+| 1920 | 0,038 | 0 |
+| Celular paisagem 844x390 | 0,304 | 0 |
+| Tablet paisagem 1024x768 | 0,054 | 0 |
+
+Re-verificação depois da correção: overflow horizontal zero nas 10 larguras, axe sem violações critical ou serious em 390, 768 e 1440 (apenas heading-order moderate, pré-existente), console sem erro. Veredito AUD-04: PASSA.
