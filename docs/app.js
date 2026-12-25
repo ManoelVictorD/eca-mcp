@@ -6,7 +6,7 @@ const FERRAMENTAS = [
   ["eca_buscar_requisito", "Busca requisito/orientação na base, com fonte e data por item."],
   ["eca_checklist_servico", "Checklist de adequação por tipo de serviço (loja de apps, rede social, lootbox…)."],
   ["eca_prazos", "Adaptação até 17/03/2027; fiscalização a partir de 18/03/2027, com contagem de dias."],
-  ["eca_metodos_afericao", "Verificação, estimativa e inferência — riscos e mitigações por método."],
+  ["eca_metodos_afericao", "Verificação, estimativa e inferência, riscos e mitigações por método."],
   ["eca_niveis_risco", "Baixo, moderado e alto risco: quando aferir e com que confiabilidade."],
   ["eca_requisitos_gerais", "Os seis requisitos gerais: proporcionalidade, acurácia, privacidade, inclusão, transparência, interoperabilidade."],
   ["eca_cadeia_responsabilidade", "Dois níveis de responsabilidade e o sinal de idade."],

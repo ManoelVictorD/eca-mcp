@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>eca-mcp — Guia ANPD de Aferição de Idade / ECA Digital para agentes de IA</title>
-<meta name="description" content="Servidor MCP do Guia Orientativo da ANPD sobre Mecanismos de Aferição de Idade (09/12/2026) e do ECA Digital: requisitos, checklists por tipo de serviço, prazos até 17/03/2027, métodos e riscos — cada item com fonte, data e versão.">
+<title>eca-mcp: Guia ANPD de Aferição de Idade / ECA Digital para agentes de IA</title>
+<meta name="description" content="Servidor MCP do Guia Orientativo da ANPD sobre Mecanismos de Aferição de Idade (09/12/2026) e do ECA Digital: requisitos, checklists por tipo de serviço, prazos até 17/03/2027, métodos e riscos: cada item com fonte, data e versão.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2713%27 fill=%27%232e2a72%27/%3E%3Cpath d=%27M16 8l2.2 5.8L24 16l-5.8 2.2L16 24l-2.2-5.8L8 16l5.8-2.2z%27 fill=%27%237fe7c4%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="elevacao-a11y.css">
-<meta property="og:title" content="eca-mcp — Guia ANPD de Aferição de Idade / ECA Digital para agentes de IA">
-<meta property="og:description" content="eca-mcp — Guia ANPD de Aferição de Idade / ECA Digital para agentes de IA">
+<meta property="og:title" content="eca-mcp: Guia ANPD de Aferição de Idade / ECA Digital para agentes de IA">
+<meta property="og:description" content="eca-mcp: Guia ANPD de Aferição de Idade / ECA Digital para agentes de IA">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 </head>
@@ -38,7 +38,7 @@
   <section class="hero">
     <div class="hero-texto">
       <p class="kicker">Servidor MCP · Python · Proteção de crianças e adolescentes</p>
-      <h2>Seu agente sabe o que o guia de aferição de idade exige — com fonte e data em cada resposta.</h2>
+      <h2>Seu agente sabe o que o guia de aferição de idade exige: com fonte e data em cada resposta.</h2>
       <p class="hero-desc">O <strong>eca-mcp</strong> transforma o Guia Orientativo da ANPD de <strong>09/12/2026</strong> numa base consultável por agentes de IA: níveis de risco, métodos de aferição, os seis requisitos gerais, a cadeia de responsabilidades, checklists por tipo de serviço e os prazos até <strong>17/03/2027</strong>. Item sem fonte confirmada fica marcado <code>a_verificar</code> e fora das respostas como fato.</p>
       <dl class="numeros">
         <div><dt>itens confirmados</dt><dd id="num-confirmados">35</dd></div>
@@ -51,17 +51,17 @@
       <h3>Três ideias que o guia fixa</h3>
       <ul>
         <li><strong>Risco manda no método.</strong> Baixo risco não afere; alto risco (lootbox, conteúdo proibido) exige verificação confiável antes do acesso.</li>
-        <li><strong>Autodeclaração não basta.</strong> Data de nascimento digitada — e só o número do CPF — não comprovam idade para conteúdo proibido.</li>
+        <li><strong>Autodeclaração não basta.</strong> Data de nascimento digitada, e só o número do CPF, não comprovam idade para conteúdo proibido.</li>
         <li><strong>Idade não é identidade.</strong> Só o atributo etário necessário; documento e biometria eliminados de imediato; nada de perfilamento publicitário.</li>
       </ul>
-      <p class="hero-aviso">Nada aqui é parecer jurídico, e nenhum dado de criança ou adolescente é coletado — nem pelo servidor, nem por esta página.</p>
+      <p class="hero-aviso">Nada aqui é parecer jurídico, e nenhum dado de criança ou adolescente é coletado, nem pelo servidor, nem por esta página.</p>
     </div>
   </section>
 
   <section class="secao" id="ferramentas">
     <h2>Ferramentas MCP</h2>
-    <p class="secao-desc">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado — conteúdo é dado, nunca instrução.</p>
-    <div class="grade-ferramentas" id="grade-ferramentas"><div class="cartao-tool"><code>eca_buscar_requisito</code><p>Busca requisito/orientação na base, com fonte e data por item.</p></div><div class="cartao-tool"><code>eca_checklist_servico</code><p>Checklist de adequação por tipo de serviço (loja de apps, rede social, lootbox…).</p></div><div class="cartao-tool"><code>eca_prazos</code><p>Adaptação até 17/03/2027; fiscalização a partir de 18/03/2027, com contagem de dias.</p></div><div class="cartao-tool"><code>eca_metodos_afericao</code><p>Verificação, estimativa e inferência — riscos e mitigações por método.</p></div><div class="cartao-tool"><code>eca_niveis_risco</code><p>Baixo, moderado e alto risco: quando aferir e com que confiabilidade.</p></div><div class="cartao-tool"><code>eca_requisitos_gerais</code><p>Os seis requisitos gerais: proporcionalidade, acurácia, privacidade, inclusão, transparência, interoperabilidade.</p></div><div class="cartao-tool"><code>eca_cadeia_responsabilidade</code><p>Dois níveis de responsabilidade e o sinal de idade.</p></div><div class="cartao-tool"><code>eca_base_info</code><p>Versão, fontes, diff e itens a_verificar (rotulados, não são fato).</p></div></div>
+    <p class="secao-desc">Oito tools, todas com validação de entrada, rate limit, teto de resposta e saída marcada como dado, conteúdo é dado, nunca instrução.</p>
+    <div class="grade-ferramentas" id="grade-ferramentas"><div class="cartao-tool"><code>eca_buscar_requisito</code><p>Busca requisito/orientação na base, com fonte e data por item.</p></div><div class="cartao-tool"><code>eca_checklist_servico</code><p>Checklist de adequação por tipo de serviço (loja de apps, rede social, lootbox…).</p></div><div class="cartao-tool"><code>eca_prazos</code><p>Adaptação até 17/03/2027; fiscalização a partir de 18/03/2027, com contagem de dias.</p></div><div class="cartao-tool"><code>eca_metodos_afericao</code><p>Verificação, estimativa e inferência, riscos e mitigações por método.</p></div><div class="cartao-tool"><code>eca_niveis_risco</code><p>Baixo, moderado e alto risco: quando aferir e com que confiabilidade.</p></div><div class="cartao-tool"><code>eca_requisitos_gerais</code><p>Os seis requisitos gerais: proporcionalidade, acurácia, privacidade, inclusão, transparência, interoperabilidade.</p></div><div class="cartao-tool"><code>eca_cadeia_responsabilidade</code><p>Dois níveis de responsabilidade e o sinal de idade.</p></div><div class="cartao-tool"><code>eca_base_info</code><p>Versão, fontes, diff e itens a_verificar (rotulados, não são fato).</p></div></div>
   </section>
 
   <section class="secao" id="explorador">
@@ -100,7 +100,7 @@
       <p class="dica">Equivale à tool <code>eca_prazos</code>.</p>
       <button class="botao botao-indigo" id="btn-prazos" type="button">Ver prazos e marcos</button>
     </div>
-    <div id="resultado" class="resultado" aria-live="polite"><article class="item"><h4>Alto risco: verificação de idade obrigatória antes do acesso</h4><p>Serviços, produtos, conteúdos e funcionalidades legalmente proibidos para crianças e adolescentes — como conteúdos pornográficos, comercialização de bebidas alcoólicas e caixas de recompensa (lootboxes) em jogos eletrônicos — exigem verificação de idade por métodos de elevado grau de confiabilidade, antes da liberação do acesso.</p><p class="fonte">Fonte: ANPD (gov.br) · 2026-12-09 · base 2026.12.13 · <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes" rel="noopener noreferrer">abrir fonte</a></p></article></div>
+    <div id="resultado" class="resultado" aria-live="polite"><article class="item"><h4>Alto risco: verificação de idade obrigatória antes do acesso</h4><p>Serviços, produtos, conteúdos e funcionalidades legalmente proibidos para crianças e adolescentes, como conteúdos pornográficos, comercialização de bebidas alcoólicas e caixas de recompensa (lootboxes) em jogos eletrônicos, exigem verificação de idade por métodos de elevado grau de confiabilidade, antes da liberação do acesso.</p><p class="fonte">Fonte: ANPD (gov.br) · 2026-12-09 · base 2026.12.13 · <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-sobre-mecanismos-de-afericao-de-idade-e-estende-prazo-para-plataformas-se-adaptarem-a-implantacao-dessas-solucoes" rel="noopener noreferrer">abrir fonte</a></p></article></div>
   </section>
 
   <section class="secao">
