@@ -123,3 +123,34 @@ Adendo ONDA G3 (mesma passada): o `if: matrix.language == 'python'`
 tinha caido tambem nos jobs build/audit/console (replace sem escopo),
 quebrando o lint (ruff nao instalado); corrigido para viver so no job
 codeql, com CI reverificado no HEAD resultante.
+## Passada ESP-08 a ESP-14 (2026-12-26)
+
+- ESP-08 desktop: N/A. Servidor MCP em Python e demonstração estática,
+  sem Electron e sem cliente desktop com decisão de certificado TLS.
+- ESP-09 IoT: N/A. Sem firmware ou dispositivo; aferição de idade aqui
+  é conteúdo do guia, não sensor nem aparelho do produto.
+- ESP-10 cloud e SRE: PASSA. Orçamento de erro em `docs/SLO.md` com
+  janela de 30 dias e parada de mudanças de conteúdo e ferramenta.
+- ESP-11 ofensiva (WSTG-CLNT-07): PASSA. O transporte HTTP só liga em
+  localhost e não há middleware de CORS; `tests/test_cors_esp11.py`
+  sobe o servidor streamable-http e prova que origem estranha, nula e
+  parecida nunca voltam em `Access-Control-Allow-Origin` e que
+  credencial nunca é liberada.
+- ESP-12 defensiva e AppSec (SSDF PW.7): PASSA, decisão abaixo.
+- ESP-13 privacidade: PASSA. Registro do art. 37 em `PRIVACY.md` com
+  consulta, limite de chamadas e HTTP local, sem dado pessoal.
+- ESP-14 QA: PASSA. `tests/test_transicao_estado_esp14.py` atravessa
+  o balde de chamadas do limite até a recusa e a volta após a janela,
+  5 de 5 transições do modelo, com ferramenta vizinha intacta.
+
+### Revisão por tipo de mudança (PW.7)
+
+| Mudança | Revisão legível | Análise automatizada existente |
+|---|---|---|
+| Item do guia ou prazo | Fonte oficial relida e data conferida | Pytest, checagem de frescor e de snapshot |
+| Ferramenta ou validação | Argumento hostil pensado antes do código | Testes adversariais, Ruff, Bandit, Semgrep |
+| Transporte e limite | Superfície de rede lida por inteiro | E2E MCP em stdio e HTTP, CodeQL |
+| Dependência | Diff de requisitos lido por inteiro | pip-audit, Gitleaks, Scorecard |
+
+Achados da passada: nenhum campo de dado de menor nas ferramentas;
+lacunas eram de registro, CORS provado e transição, fechadas aqui.
