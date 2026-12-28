@@ -77,3 +77,8 @@ CLS antes e depois por largura, medido localmente servindo a pasta da interface:
 | Tablet paisagem 1024x768 | 0,054 | 0 |
 
 Re-verificação depois da correção: overflow horizontal zero nas 10 larguras, axe sem violações critical ou serious em 390, 768 e 1440 (apenas heading-order moderate, pré-existente), console sem erro. Veredito AUD-04: PASSA.
+
+
+## 2026-12-28, auditoria especializada 05:30 (axe nas 10 larguras da matriz)
+
+- Reprovação corrigida na mesma passada: AUD-04 axe serious scrollable-region-focusable em 320px: bloco de código rolável sem foco de teclado. Correção em `docs/index.html`; re-verificação por axe na largura reprovada e CI do novo HEAD registrados na evidência da auditoria do dia (goal seven-per-day-github-projects-program, hidden_files/auditoria-especializada-2026-12-28-0530/).
